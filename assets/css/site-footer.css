@@ -1,5 +1,5 @@
 .footer[data-site-footer] {
-  padding: 65px 0 25px;
+  padding: 65px 0 calc(96px + env(safe-area-inset-bottom, 0px));
   background: #2b1934;
   color: #c9bad6;
 }
@@ -55,7 +55,25 @@
   border-radius: 0;
   background: none !important;
   filter: none !important;
+  padding: 0;
+  margin: 0;
+  line-height: 0;
 }
+
+.copyright .design-credit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-height: 44px;
+  padding: 8px 0;
+  color: #d9c9ef;
+  font-size: 12px;
+  text-decoration: none;
+}
+.copyright .design-credit:hover { color: #fff; }
+.copyright .design-credit strong { font-weight: 700; }
+.copyright .design-credit:focus-visible { outline: 2px solid #d9c9ef; outline-offset: 5px; }
 .footer[data-site-footer] .footer-brand > svg {
   display: block;
   width: 100%;

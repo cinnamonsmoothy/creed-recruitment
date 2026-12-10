@@ -4,7 +4,7 @@ document.querySelectorAll('[data-site-footer]').forEach(function (footer) {
   if (!document.querySelector('link[data-site-footer-styles]')) {
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = root + 'assets/css/site-footer.css?v=22';
+    styles.href = root + 'assets/css/site-footer.css?v=23';
     styles.dataset.siteFooterStyles = '';
     document.head.appendChild(styles);
   }
@@ -46,13 +46,21 @@ document.querySelectorAll('[data-site-footer]').forEach(function (footer) {
           <a href="${root}privacy/index.html">Candidate privacy notice</a>
           <a href="${root}index.html#contact" data-contact="email">Email to be confirmed</a>
           <a href="${root}index.html#contact" data-contact="phone">Telephone to be confirmed</a>
-          <a href="${root}index.html#contact" data-contact="whatsapp">WhatsApp to be confirmed</a>
+          <a href="${root}index.html#contact" data-contact="whatsapp">WhatsApp us</a>
         </div>
       </div>
-      <div class="copyright"><span>© <span id="year" data-footer-year></span> Creed Recruitment. All rights reserved.</span><span class="design-credit">Website designed by <a href="https://findcandidates.co.uk" target="_blank" rel="noopener noreferrer">FindCandidates.co.uk</a>.</span></div>
+      <div class="copyright"><span>© <span id="year" data-footer-year></span> Creed Recruitment. All rights reserved.</span><a class="design-credit" href="https://sitehoney.co.uk" target="_blank" rel="noopener noreferrer">Made with <span aria-label="love">❤️</span> by <strong>sitehoney</strong></a></div>
     </div>`;
 
   window.CreedConfigureContacts?.(footer);
   footer.querySelector('[data-footer-year]').textContent = new Date().getFullYear();
+  const logo = footer.querySelector('.footer-brand > svg');
+  const bounds = logo.getBBox();
+  if (bounds.width > 0 && bounds.height > 0) {
+    logo.setAttribute('viewBox', [bounds.x, bounds.y, bounds.width, bounds.height].map(value => value.toFixed(3)).join(' '));
+    logo.setAttribute('preserveAspectRatio', 'xMinYMin meet');
+    logo.removeAttribute('width');
+    logo.removeAttribute('height');
+  }
 
 });
