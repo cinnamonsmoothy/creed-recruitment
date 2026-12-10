@@ -2,26 +2,35 @@
   padding: 65px 0 calc(96px + env(safe-area-inset-bottom, 0px));
   background: #2b1934;
   color: #c9bad6;
+  font: 400 12px/2 Inter, Arial, sans-serif;
+  text-align: left;
+  letter-spacing: normal;
 }
 
-.footer[data-site-footer] .container { display: block; }
-.footer-grid { display: grid; grid-template-columns: 1.55fr 1.25fr .8fr .8fr; gap: 44px; }
-.footer-grid h4 { margin: 0 0 12px; color: #fff; font-size: 13px; }
-.footer-grid p, .footer-grid a { font-size: 12px; line-height: 2; }
-.footer-grid p { max-width: 430px; margin: 14px 0 0; }
-.footer-grid a { display: block; }
-.footer-grid a:hover { color: #d9c9ef; }
-.footer-company { display: grid; gap: 5px; max-width: 440px; margin-top: 22px; color: #b1a1b9; font-size: 11px; line-height: 1.6; }
-.footer-company strong { color: #fff; font-size: 11px; letter-spacing: .25px; }
-.footer-company span { display: block; }
-.footer-brand {
+.footer[data-site-footer] * { box-sizing: border-box; }
+.footer[data-site-footer] .container {
+  display: block;
+  gap: 0;
+  width: min(1180px, calc(100% - 48px));
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+}
+.footer[data-site-footer] .footer-grid { display: grid; grid-template-columns: 1.55fr 1.25fr .8fr .8fr; gap: 44px; }
+.footer[data-site-footer] .footer-grid h4 { margin: 0 0 12px; padding: 0; color: #fff; font: 700 13px/1.5 Inter, Arial, sans-serif; letter-spacing: normal; text-transform: none; }
+.footer[data-site-footer] .footer-grid p,
+.footer[data-site-footer] .footer-grid a { color: #c9bad6; font: 400 12px/2 Inter, Arial, sans-serif; letter-spacing: normal; text-decoration: none; }
+.footer[data-site-footer] .footer-grid > div:first-child > p { display: block; max-width: 430px; margin: 14px 0 0; padding: 0; }
+.footer[data-site-footer] .footer-grid a { display: block; }
+.footer[data-site-footer] .footer-grid a:hover { color: #d9c9ef; }
+.footer[data-site-footer] .footer-brand {
   display: block;
   width: 220px;
   height: 60px;
   background: url('../images/brand/creed_horizontal_dark.svg') -14px -81px / 220px 220px no-repeat;
   filter: brightness(0) invert(1);
 }
-.copyright {
+.footer[data-site-footer] .copyright {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -31,22 +40,20 @@
   padding-top: 23px;
   border-top: 1px solid rgba(255, 255, 255, .11);
   font-size: 11px;
+  line-height: 1.7;
 }
-.design-credit { margin-left: auto; text-align: right; }
-.copyright a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
-.copyright a:hover { color: #d9c9ef; }
+.footer[data-site-footer] .design-credit { margin-left: auto; text-align: right; }
+.footer[data-site-footer] a:focus-visible { outline: 2px solid #d9c9ef; outline-offset: 5px; }
 
 @media (max-width: 600px) {
-  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-  .footer-brand { width: 180px; height: 50px; background-position: -12px -66px; background-size: 180px; }
-  .copyright { margin-top: 32px; }
+  .footer[data-site-footer] .container { width: calc(100% - 34px); }
+  .footer[data-site-footer] .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer[data-site-footer] .copyright { margin-top: 32px; }
 }
 
 @media (min-width: 601px) and (max-width: 950px) {
-  .footer-grid { grid-template-columns: 1.4fr 1fr; }
+  .footer[data-site-footer] .footer-grid { grid-template-columns: 1.4fr 1fr; }
 }
-
-.footer-brand{background:url(../images/brand/creed_horizontal_dark.svg) left center/contain no-repeat!important;filter:none!important}
 
 .footer[data-site-footer] .footer-brand {
   width: 220px;
@@ -60,7 +67,7 @@
   line-height: 0;
 }
 
-.copyright .design-credit {
+.footer[data-site-footer] .copyright .design-credit {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
@@ -71,9 +78,8 @@
   font-size: 12px;
   text-decoration: none;
 }
-.copyright .design-credit:hover { color: #fff; }
-.copyright .design-credit strong { font-weight: 700; }
-.copyright .design-credit:focus-visible { outline: 2px solid #d9c9ef; outline-offset: 5px; }
+.footer[data-site-footer] .copyright .design-credit:hover { color: #fff; }
+.footer[data-site-footer] .copyright .design-credit strong { font-weight: 700; }
 .footer[data-site-footer] .footer-brand > svg {
   display: block;
   width: 100%;

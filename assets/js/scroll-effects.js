@@ -26,9 +26,7 @@
       '#sectors .section-head',
       '#sectors .sector',
       '.page-hero .container',
-      '.placeholder-card',
-      '.footer-grid > div',
-      '.copyright'
+      '.placeholder-card'
     ].join(',');
 
     const revealItems = Array.from(document.querySelectorAll(revealSelector))
