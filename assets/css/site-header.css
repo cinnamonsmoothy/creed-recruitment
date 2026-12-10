@@ -152,7 +152,7 @@
 }
 .shared-header:not(.scrolled) .menu { color: #fff; }
 
-.mobile-menu-intro, .mobile-menu-footer { display: none; }
+.mobile-menu-links { display: none; }
 
 @media (max-width: 900px) {
   .shared-header .nav { position: relative; width: calc(100% - 40px); height: 80px; min-height: 80px; }
@@ -175,89 +175,54 @@
   .menu-line { display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform .2s ease; }
   .menu[aria-expanded="true"] .menu-line:first-child { transform: translateY(4.25px) rotate(45deg); }
   .menu[aria-expanded="true"] .menu-line:last-child { transform: translateY(-4.25px) rotate(-45deg); }
-  .shared-header.menu-open { position: fixed; inset: 0; height: 100vh; height: 100dvh; background: #392344; }
+  .shared-header.menu-open { position: fixed; inset: 0; height: 100vh; height: 100dvh; background: #392344; box-shadow: none; }
+  .shared-header.menu-open .nav { height: 0; min-height: 0; }
+  .shared-header.menu-open .nav > .brand { display: none; }
+  .shared-header.menu-open .menu { position: fixed; top: max(18px, env(safe-area-inset-top)); right: 20px; color: #d9c9ef; }
   .shared-header .links {
     display: none;
     position: fixed;
     z-index: 90;
-    inset: 80px 0 0;
-    padding: 20px max(28px, calc((100vw - 600px) / 2)) max(26px, env(safe-area-inset-bottom));
+    inset: 0;
+    padding: 100px max(28px, calc((100vw - 540px) / 2)) max(32px, env(safe-area-inset-bottom));
     overflow-y: auto;
     overscroll-behavior: contain;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-    background: radial-gradient(circle at 112% 8%, transparent 0 95px, rgba(217,201,239,.06) 96px 137px, transparent 138px), #392344;
-    scrollbar-width: thin;
-    scrollbar-color: #806397 #392344;
+    background: #392344;
   }
-  .shared-header .links.open { display: flex; }
-  .shared-header .mobile-menu-intro {
-    display: block;
-    margin: 0 0 3px;
-    color: #d9c9ef;
-    font: 500 10px/1.5 Inter, sans-serif;
-    letter-spacing: 1.3px;
-    text-transform: uppercase;
-  }
-  .shared-header.menu-open .menu { color: #d9c9ef; }
-  .shared-header .links > a,
-  .shared-header .dropdown-trigger {
-    color: #f8f5fc;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(30px, 7.6vw, 42px);
-    font-weight: 500;
-    line-height: 1.1;
-    min-height: 44px;
+  .shared-header .links.open { display: block; }
+  .shared-header .links > .nav-dropdown, .shared-header .links > a { display: none; }
+  .shared-header .mobile-menu-links { display: block; }
+  .mobile-menu-links > a, .mobile-menu-links .sectors-toggle {
     display: flex;
     align-items: center;
-  }
-  .shared-header .nav-dropdown { width: 100%; }
-  .shared-header .nav-chevron, .shared-header .dropdown-label { display: none !important; }
-  .shared-header .dropdown-menu {
-    position: static;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px 10px;
+    justify-content: space-between;
     width: 100%;
-    margin-top: 10px;
-    padding: 0;
+    min-height: 70px;
+    padding: 16px 0;
     border: 0;
+    border-bottom: 1px solid rgba(217,201,239,.2);
     border-radius: 0;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition: none;
-    box-shadow: none;
     background: transparent;
+    color: #f8f5fc;
+    font: 500 34px/1.1 "Cormorant Garamond", Georgia, serif;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
   }
-  .shared-header .dropdown-menu a {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 6px 0;
-    color: #d9c9ef;
-    font: 500 12px/1.4 Inter, sans-serif;
-    border-radius: 0;
-  }
-  .shared-header .dropdown-menu a::before { content: ''; flex: 0 0 6px; width: 6px; height: 6px; border: 1px solid #806397; border-radius: 50%; }
-  .shared-header .dropdown-menu a:hover { background: transparent; color: #fff; }
-  .shared-header .candidate-menu a { justify-content: center; border: 1px solid rgba(217,201,239,.3); border-radius: 999px; padding: 8px; }
-  .shared-header .candidate-menu a::before { content: none; }
-  .shared-header .candidate-menu .dropdown-overview { margin: 0; background: transparent; color: #d9c9ef; }
-  .shared-header .candidate-menu a:hover { background: #806397; color: #fff; }
-  .shared-header .mobile-menu-footer { display: grid; gap: 16px; margin-top: auto; padding-top: 14px; }
-  .shared-header .mobile-menu-footer a { display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 12px 22px; border-radius: 999px; background: #d9c9ef; color: #392344; font: 600 14px/1.4 Inter, sans-serif; }
-  .shared-header .mobile-menu-footer a span { font-size: 24px; font-weight: 400; }
-  .shared-header .mobile-menu-footer > span { color: #baabc6; font: 400 11px/1.5 Inter, sans-serif; text-align: center; }
+  .mobile-menu-links > a:hover, .mobile-menu-links .sectors-toggle:hover { color: #d9c9ef; }
+  .sectors-plus { position: relative; width: 18px; height: 18px; margin-right: 3px; flex: 0 0 18px; }
+  .sectors-plus::before, .sectors-plus::after { content: ''; position: absolute; top: 8px; left: 0; width: 18px; height: 1px; background: #d9c9ef; }
+  .sectors-plus::after { transform: rotate(90deg); }
+  .sectors-toggle[aria-expanded="true"] .sectors-plus::after { transform: rotate(0); }
+  .mobile-sector-links { display: grid; padding: 10px 0 12px 18px; border-bottom: 1px solid rgba(217,201,239,.2); }
+  .mobile-sector-links[hidden] { display: none; }
+  .mobile-sector-links a { display: flex; align-items: center; min-height: 46px; color: #d9c9ef; font: 400 15px/1.5 Inter, Arial, sans-serif; }
+  .mobile-sector-links a:hover { color: #fff; }
   .shared-header a:focus-visible, .shared-header button:focus-visible { outline: 2px solid #d9c9ef; outline-offset: 5px; }
 }
-
-@media (max-width: 900px) and (max-height: 740px) {
-  .shared-header .links { gap: 12px; padding-top: 8px; }
-  .shared-header .links > a, .shared-header .dropdown-trigger { font-size: 30px; }
-  .shared-header .mobile-menu-footer { gap: 10px; padding-top: 8px; }
+@media (max-width: 900px) and (max-height: 600px) {
+  .shared-header .links { padding-top: 80px; }
+  .mobile-menu-links > a, .mobile-menu-links .sectors-toggle { min-height: 60px; font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .menu-line { transition: none; } }
 
