@@ -26,9 +26,7 @@
 .footer[data-site-footer] .footer-brand {
   display: block;
   width: 220px;
-  height: 60px;
-  background: url('../images/brand/creed_horizontal_dark.svg') -14px -81px / 220px 220px no-repeat;
-  filter: brightness(0) invert(1);
+  height: auto;
 }
 .footer[data-site-footer] .copyright {
   display: flex;
@@ -85,19 +83,6 @@
   width: 100%;
   height: auto;
   overflow: visible;
-}
-.footer-logo-monogram {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.footer-logo-piece {
-  transform: translateX(26px);
-  transition: transform .45s ease;
-}
-.footer-brand:hover .footer-logo-piece,
-.footer-brand:focus-visible .footer-logo-piece { transform: translateX(0); }
-@media (prefers-reduced-motion: reduce) {
-  .footer-logo-piece { transition: none; }
 }
 
 @media (max-width: 600px) {

@@ -40,14 +40,18 @@
 
 .shared-header .brand {
   display: block;
-  width: 220px;
-  height: 60px;
-  min-width: 220px;
-  overflow: hidden;
-  background: url('../images/brand/creed_horizontal_dark.svg') 0 -81px / 220px 220px no-repeat;
+  width: 210px;
+  height: auto;
+  min-width: 210px;
+  padding: 0;
+  background: none !important;
+  filter: none !important;
+  line-height: 0;
 }
 
-.shared-header:not(.scrolled) .brand { filter: brightness(0) invert(1); }
+.shared-header .brand svg { display: block; width: 100%; height: auto; }
+.shared-header.scrolled:not(.menu-open) .brand :is(#creed-c, #search-handle, #candidate, #creed-wordmark) { fill: #392344; }
+.shared-header.scrolled:not(.menu-open) .brand #recruitment-wordmark { fill: #806397; }
 .shared-header .links { display: flex; align-items: center; gap: 24px; }
 .shared-header .links > a,
 .shared-header .dropdown-trigger {
@@ -156,7 +160,7 @@
 
 @media (max-width: 900px) {
   .shared-header .nav { position: relative; width: calc(100% - 40px); height: 80px; min-height: 80px; }
-  .shared-header .brand { position: relative; z-index: 92; width: 180px; height: 50px; min-width: 180px; }
+  .shared-header .brand { position: relative; z-index: 92; width: 174px; min-width: 174px; }
   .shared-header .header-cta { display: none; }
   .shared-header .menu {
     position: relative;
@@ -225,12 +229,3 @@
   .mobile-menu-links > a, .mobile-menu-links .sectors-toggle { min-height: 60px; font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .menu-line { transition: none; } }
-
-.shared-header .brand,.shared-header:not(.scrolled) .brand,.shared-header.menu-open .brand{background:none!important;filter:none!important;display:flex;align-items:center}.shared-header .brand svg{width:100%;height:100%;display:block}.shared-header.scrolled:not(.menu-open) .brand svg [fill="#F8F5FC"],.shared-header.scrolled:not(.menu-open) .brand svg [fill="#D9C9EF"]{fill:#392344}.creed-moving-piece{transform:translateX(26px)}
-
-.creed-moving-piece { transition: transform .45s ease; }
-.brand:hover .creed-moving-piece,
-.brand:focus-visible .creed-moving-piece { transform: translateX(0); }
-@media (prefers-reduced-motion: reduce) {
-  .creed-moving-piece { transition: none; }
-}
