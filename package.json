@@ -1,0 +1,8 @@
+{
+    "private":  true,
+    "name":  "creed-recruitment-website",
+    "type":  "module",
+    "scripts":  {
+                    "build:pages":  "node scripts/build-pages.mjs"
+                }
+}

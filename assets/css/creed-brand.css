@@ -1,0 +1,328 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+/* Shared brand imagery and editorial typography. */
+.home-page #home{--shared-hero-image:var(--stock-hero,url(../images/creed/hero-fallback.webp))!important}
+.healthcare-sector-page{--sector-hero-image:var(--stock-healthcare,url(../images/creed/healthcare-fallback.webp))!important;--sector-intro-image:var(--stock-healthcare,url(../images/creed/healthcare-fallback.webp))!important}
+.hospitality-sector-page{--sector-hero-image:var(--stock-hospitality,url(../images/creed/hospitality-fallback.webp))!important;--sector-intro-image:var(--stock-hospitality,url(../images/creed/hospitality-fallback.webp))!important}
+.cleaning-sector-page{--sector-hero-image:var(--stock-cleaning,url(../images/creed/cleaning-fallback.webp))!important;--sector-intro-image:var(--stock-cleaning,url(../images/creed/cleaning-fallback.webp))!important}
+.engineering-sector-page{--sector-hero-image:var(--stock-construction,url(../images/creed/construction-fallback.webp))!important;--sector-intro-image:var(--stock-construction,url(../images/creed/construction-fallback.webp))!important}
+.about-hero::before{background-image:linear-gradient(90deg,rgba(57,35,68,.96),rgba(57,35,68,.35)),var(--stock-people,url(../images/creed/people-fallback.webp))!important}
+.creed-draft-note{padding:16px;text-align:center;background:#D9C9EF;color:#392344}.whatsapp-float[hidden]{display:none!important}
+
+@media(max-width:650px){.about-hero::before{background-image:linear-gradient(rgba(57,35,68,.86),rgba(57,35,68,.9)),var(--stock-people,url(../images/creed/people-fallback.webp))!important}}
+
+/* Expressive display serif, with a system fallback while the font loads. */
+/* Keep all four recruitment sectors together on wider screens. */
+body .sectors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+body .sectors > .sector {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  body .sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  body .sectors { grid-template-columns: minmax(0, 1fr); }
+}
+
+:root {
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-body: Inter, Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.75;
+}
+
+body h1,
+body h2,
+body h3 {
+  font-family: var(--font-editorial) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.02em !important;
+  text-wrap: balance;
+}
+
+body :is(#home, .sector-hero, .page-hero, .about-hero) h1,
+body h1.page-display {
+  font-family: var(--font-editorial) !important;
+  font-size: clamp(56px, 7.3vw, 104px) !important;
+  font-weight: 500 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.025em !important;
+}
+
+body h1 em,
+body h2 em {
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: italic;
+}
+
+body :is(.section-head, .split, .contact-intro, .cta, .section,
+  .sector-intro, .sector-focus-card, .sector-jobs-heading,
+  .sector-candidate, .sector-cta-copy) h2 {
+  font-size: clamp(40px, 4.6vw, 64px);
+  line-height: 1.08;
+}
+
+body :is(.sector, .value, .step, .email-panel) h3 {
+  font-size: clamp(25px, 2.5vw, 32px);
+  font-weight: 600 !important;
+  line-height: 1.2;
+}
+
+body :is(.kicker, .eyebrow, .page-hero .label, .sector .number) {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+body :is(.section-head, .sector-intro-copy, .contact-intro) > p {
+  max-width: 62ch;
+  line-height: 1.8;
+}
+
+body :is(.btn, .button, input, select, textarea, label) {
+  font-family: var(--font-body);
+}
+
+@media (max-width: 650px) {
+  body :is(#home, .sector-hero, .page-hero, .about-hero) h1,
+  body h1.page-display {
+    font-size: clamp(44px, 11.5vw, 68px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.025em !important;
+  }
+
+  body :is(.section-head, .split, .contact-intro, .cta, .section,
+    .sector-intro, .sector-focus-card, .sector-jobs-heading,
+    .sector-candidate, .sector-cta-copy) h2 {
+    font-size: 40px;
+  }
+}
+
+/* Circular photography with one soft shadow keeps the brand treatment simple. */
+body .photo,
+body #about .photo,
+body .about-photo,
+body .sector-photo,
+body .database .container::before {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  align-self: center;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 12px 28px rgba(57,35,68,.14);
+}
+
+body .photo,
+body .about-photo,
+body .sector-photo {
+  position: relative;
+  overflow: visible;
+}
+
+body .about-photo { margin-left: 0; }
+
+body .about-photo-accent { display: none; }
+
+body .photo::after,
+body .about-photo::after,
+body .sector-photo::after {
+  display: none;
+}
+
+body .database .container::after {
+  display: none;
+}
+
+body #about .photo-label {
+  z-index: 2;
+  right: -8px;
+  bottom: 10px;
+  max-width: 245px;
+  padding: 22px 26px;
+  border-radius: 50px;
+  box-shadow: 0 8px 22px -14px rgba(57,35,68,.35);
+  border: 1px solid #c5b4d3;
+}
+
+body .team-card {
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+
+body .team-details {
+  border: 0;
+  text-align: center;
+}
+
+body .team-photo {
+  aspect-ratio: 1;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 12px 28px rgba(57,35,68,.14);
+}
+
+body .sector,
+body .sector:hover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50% 50% 12px 12px / 38% 38% 12px 12px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(57,35,68,.14);
+  transform: none;
+}
+
+body .sector::before {
+  position: relative;
+  flex: 0 0 auto;
+  inset: auto;
+  width: 100%;
+  aspect-ratio: 1.1;
+  border: 0;
+  border-radius: 0;
+  box-sizing: border-box;
+  background-image: var(--sector-card-image);
+  box-shadow: none;
+}
+
+body .sector:hover::before { transform: scale(1.025); }
+
+/* Clear the old numbered-card backgrounds behind the window images. */
+body .sector:nth-child(n) { background-image: none; }
+
+body .sector h3 {
+  justify-content: center;
+  min-height: 76px;
+  padding: 18px 14px;
+  border-top: 2px solid #d9c9ef;
+  background: #fff;
+  text-align: center;
+}
+
+body .sector-job {
+  display: block;
+  min-width: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50% 50% 12px 12px / 38% 38% 12px 12px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(57,35,68,.14);
+}
+
+body .sector-job::before {
+  position: relative;
+  display: block;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.1;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-sizing: border-box;
+  box-shadow: none;
+}
+
+body .sector-job::after {
+  display: none;
+}
+
+body .sector-job h3 {
+  justify-content: center;
+  min-height: 88px;
+  padding: 18px 16px;
+  border-top: 2px solid #d9c9ef;
+  background: #fff;
+  font-size: 21px;
+  text-align: center;
+}
+
+body .sector-job:hover::before { transform: scale(1.025); }
+
+body .process .step { border-left: 0; }
+
+body #employers .process .step > b {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #d9c9ef;
+  color: #392344;
+  font-size: 23px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+body .database .db-icon,
+body .principle-icon {
+  border-radius: 50%;
+}
+
+body .cta-contacts a {
+  position: relative;
+  padding-right: 62px;
+  border-radius: 44px;
+}
+
+body .cta-contacts a::after {
+  content: '\2197';
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(57,35,68,.25);
+  border-radius: 50%;
+  color: #392344;
+  transform: translateY(-50%);
+  font-size: 18px;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  body .photo,
+  body #about .photo,
+  body .about-photo,
+  body .sector-photo,
+  body .database .container::before {
+    border-width: 4px;
+    box-shadow: 0 10px 22px rgba(57,35,68,.14);
+  }
+
+  body #about .photo-label {
+    right: -2px;
+    bottom: 0;
+    max-width: 205px;
+    padding: 16px 20px;
+    font-size: 15px;
+  }
+}

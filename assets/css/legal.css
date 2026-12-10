@@ -1,0 +1,13 @@
+.legal-hero { min-height: 430px; display: flex; align-items: end; padding-bottom: 75px; background: linear-gradient(125deg, #2b1934, #392344 62%, #583469); }
+.legal-hero h1 { font-size: clamp(44px, 6vw, 76px); }
+.legal-section { background: #f8f5fc; }
+.legal-content { max-width: 900px; padding: clamp(30px, 5vw, 62px); background: #fff; box-shadow: 0 12px 34px rgba(57,35,68,.08); }
+.legal-content h2 { margin: 44px 0 14px; color: #392344; font-size: 28px; }
+.legal-content h2:first-child { margin-top: 0; }
+.legal-content h3 { margin: 28px 0 10px; color: #4f3a59; font-size: 19px; }
+.legal-content p, .legal-content li { color: #706277; font-size: 15px; }
+.legal-content ul { padding-left: 22px; }
+.legal-content li { margin: 8px 0; }
+.legal-content a { color: #806397; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.legal-updated { margin-bottom: 34px; color: #9b90a0; font-size: 13px; font-weight: 700; }
+@media (max-width: 600px) { .legal-hero { min-height: 380px; padding-bottom: 55px; } .legal-content { padding: 30px 22px; } }
