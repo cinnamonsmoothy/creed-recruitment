@@ -5,13 +5,12 @@
   if (script && !document.querySelector('link[data-scroll-effects-styles]')) {
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = new URL('../css/scroll-effects.css?v=20', script.src).href;
+    styles.href = new URL('../css/scroll-effects.css?v=21', script.src).href;
     styles.dataset.scrollEffectsStyles = '';
     document.head.appendChild(styles);
   }
 
   function initialiseEffects() {
-    const backgroundHeroes = document.querySelectorAll('.hero, .about-hero');
     const revealSelector = [
       '.about-hero-copy',
       '.about-intro-grid > *',
@@ -31,34 +30,6 @@
       '.footer-grid > div',
       '.copyright'
     ].join(',');
-
-    backgroundHeroes.forEach(function (hero) {
-      hero.classList.add('site-bg-reveal');
-      if (reducedMotion || !('IntersectionObserver' in window)) {
-        hero.classList.add('site-bg-visible');
-        return;
-      }
-
-      const backgroundObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          const showBackground = function () {
-            requestAnimationFrame(function () {
-              requestAnimationFrame(function () {
-                entry.target.classList.toggle('site-bg-visible', entry.intersectionRatio >= .12);
-              });
-            });
-          };
-
-          if (entry.intersectionRatio >= .12 && document.readyState !== 'complete') {
-            window.addEventListener('load', showBackground, { once: true });
-          } else {
-            showBackground();
-          }
-        });
-      }, { threshold: [.12] });
-
-      backgroundObserver.observe(hero);
-    });
 
     const revealItems = Array.from(document.querySelectorAll(revealSelector))
       .filter(function (item) { return !item.classList.contains('reveal'); });

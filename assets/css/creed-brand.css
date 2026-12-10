@@ -1,5 +1,19 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root {
+  --stock-hero: url('../images/creed/hero.webp');
+  --stock-healthcare: url('../images/creed/healthcare.webp');
+  --stock-hospitality: url('../images/creed/hospitality.webp');
+  --stock-cleaning: url('../images/creed/cleaning.webp');
+  --stock-construction: url('../images/creed/construction.webp');
+  --stock-people: url('../images/creed/people.webp');
+}
+
+@media (max-width: 650px) {
+  :root {
+    --stock-hero: url('../images/creed/hero-mobile.webp');
+    --stock-people: url('../images/creed/people-mobile.webp');
+  }
+}
 
 /* Shared brand imagery and editorial typography. */
 .home-page #home{--shared-hero-image:var(--stock-hero,url(../images/creed/hero-fallback.webp))!important}

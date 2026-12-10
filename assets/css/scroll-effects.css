@@ -1,13 +1,8 @@
 .hero::before,
-.about-hero::before,
-.site-bg-reveal::before {
-  opacity: 0 !important;
-  transition: opacity 1.15s ease !important;
+.about-hero::before {
+  opacity: 1 !important;
+  transition: none !important;
 }
-
-.hero.site-bg-visible::before,
-.about-hero.site-bg-visible::before,
-.site-bg-reveal.site-bg-visible::before { opacity: 1 !important; }
 
 .site-reveal {
   opacity: 0;
@@ -25,6 +20,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero::before, .about-hero::before, .site-bg-reveal::before { opacity: 1 !important; transition: none !important; }
   .site-reveal { opacity: 1; transform: none; transition: none; }
 }
